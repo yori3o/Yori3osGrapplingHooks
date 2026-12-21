@@ -49,7 +49,10 @@ public final class HookStackState {
     public static void reconcile(Player player) {
         HookEntity hook = ((PlayerWithHookData) player).yo_hooks$getHook();
         ItemStack held = hook == null ? ItemStack.EMPTY : hook.getHeldStack(player);
-        for (ItemStack stack : InventoryAccess.items(player)) {
+        var inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (!(stack.getItem() instanceof HookItem)) continue;
             boolean active = !held.isEmpty() && stack == held && !hook.isRemoved();
             if (stack.getOrDefault(ComponentRegistry.HOOK_ACTIVE.get(), false) != active) {
                 stack.set(ComponentRegistry.HOOK_ACTIVE.get(), active);

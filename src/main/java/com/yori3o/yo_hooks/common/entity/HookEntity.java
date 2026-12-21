@@ -106,7 +106,15 @@ public class HookEntity extends ThrowableProjectile {
 
     public ItemStack getHeldStack(Player player) {
         InteractionHand hand = getHoldingHand(player);
-        return hand == null ? ItemStack.EMPTY : player.getItemInHand(hand);
+        if (hand != null) return player.getItemInHand(hand);
+        // Only a landed cast can be stowed. Damage on impact must target a held stack.
+        if (isInBlock() && ConfigManager.common().keepHookOnHotbar) {
+            for (int slot = 0; slot < 9; slot++) {
+                ItemStack stack = player.getInventory().getItem(slot);
+                if (HookStackState.belongsTo(stack, this)) return stack;
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     @Nullable
@@ -349,12 +357,17 @@ living.hurtServer((ServerLevel)this.level(), source, damageOnHit);
                 }
             }
 
+            //? if >=26.4 {
+            /*bs.getSounds(level).hitSound().ifPresent(sound ->
+                level.playSound(null, getX(), getY(), getZ(), sound.value(), SoundSource.PLAYERS, 0.22f, 1.15f));
+            *///? } else {
             level.playSound(null,
                 getX(), getY(), getZ(),
                 bs.getSoundType().getHitSound(),
                 SoundSource.PLAYERS,
                 0.22f, 1.15f
             );
+            //? }
             level.playSound(null,
                 getX(), getY(), getZ(),
                 SoundRegistry.getHitSound(getHookItemMaterial()),

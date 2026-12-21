@@ -2,10 +2,10 @@
 mod.id = "yo_hooks"
 mod.name = "Yori3o's Grappling Hooks"
 mod.group = "com.yori3o"
-mod.version = "5.4.0"
+mod.version = "5.5.0"
 
-deps.fabric_loader = "0.19.5"
-loomx.loom_version = "1.18-SNAPSHOT"
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19.7"
 
 ["1.21.1"]
 # List of releases to be marked compatible on Modrinth/Curseforge
@@ -81,5 +81,23 @@ deps.modmenu = "21.0.0"
 [neoforge."26.3"]
 deps.vivecraft = "26.3-1.3.16-fabric"
 mod.mc_compat = "[26.3, 26.4)"
-deps.neo_loader = "26.3.0.13-beta"
+deps.neo_loader = "26.3.0.119"
 deps.yacl = "3.9.7+26.3-neoforge"
+
+["26.4"]
+mod.mc_releases = ["26.4", "26.4.1"]
+
+
+[fabric."26.4"]
+deps.vivecraft = "26.3-1.3.16-fabric"
+mod.mc_compat = "~26.4"
+deps.fabric_api = "0.170.0+26.4.1"
+deps.yacl = "3.9.12+26.4-fabric"
+deps.modmenu = "22.0.0-rc.3"
+
+
+[neoforge."26.4"]
+deps.vivecraft = "26.3-1.3.16-fabric"
+mod.mc_compat = "[26.4, 26.5)"
+deps.neo_loader = "26.4.1.4-beta"
+deps.yacl = "3.9.12+26.4-neoforge"

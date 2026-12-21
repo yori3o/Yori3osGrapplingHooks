@@ -49,6 +49,8 @@
 
   "yacl3.config.yo_hooks:common_config.funnyMode": "Funny Mode",
   "yacl3.config.yo_hooks:common_config.funnyMode.desc": "Disables fall damage, gives increased range and durability, and allows you to jump even when the hook is down — in short, everything for fun.",
+  "yacl3.config.yo_hooks:common_config.keepHookOnHotbar": "Keep hook attached in hotbar",
+  "yacl3.config.yo_hooks:common_config.keepHookOnHotbar.desc": "After attaching to a block, switch slots to use other items. Use the hook again or jump off to detach.",
   "yacl3.config.yo_hooks:common_config.softHook": "Soft Rope",
   "yacl3.config.yo_hooks:common_config.softHook.desc": "The hook becomes more elastic, like a spring.",
   "yacl3.config.yo_hooks:common_config.stiffness": "Stiffness",

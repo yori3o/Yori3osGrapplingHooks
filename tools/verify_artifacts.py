@@ -11,14 +11,15 @@ MOD_VERSION = PROPERTIES["mod"]["version"]
 
 
 def verify(version: str, loader: str) -> None:
-    path = ROOT / "build/libs" / MOD_VERSION / f"yo_hooks-{loader}-{MOD_VERSION}+{version}.jar"
+    game = {"26.4": "26.4.1"}.get(version, version)
+    path = ROOT / "build/libs" / MOD_VERSION / f"yo_hooks-{loader}-{MOD_VERSION}+{game}.jar"
     assert path.is_file(), f"Missing artifact: {path}"
     with ZipFile(path) as jar:
         names = set(jar.namelist())
         assert len(names) == len(jar.namelist()), f"Duplicate ZIP entries: {path.name}"
         resources = {name: json.loads(jar.read(name)) for name in names if name.endswith(".json")}
         fragile = resources["data/yo_hooks/tags/block/fragile.json"]["values"]
-        assert ("minecraft:sulfur_spike" in fragile) == (version in {"26.2", "26.3"}), f"Wrong sulfur spike compatibility: {path.name}"
+        assert ("minecraft:sulfur_spike" in fragile) == (version in {"26.2", "26.3", "26.4"}), f"Wrong sulfur spike compatibility: {path.name}"
         mixins = resources["yo_hooks-common.mixins.json"]
         expected_java = 21 if version == "1.21.1" else 25
         needs_shared_keys = version == "1.21.1" and loader == "fabric"
@@ -73,13 +74,13 @@ def verify(version: str, loader: str) -> None:
                 model = resources[f"assets/yo_hooks/models/item/{material}_grappling_hook.json"]
                 assert model["overrides"][0]["predicate"] == {"yo_hooks:hook_active": 1}
         loot = resources["data/yo_hooks/loot_table/minecraft/end_city_treasure.json"]["pools"][0]["entries"][0]
-        assert ("modifier" in loot) == (version == "26.3")
-        assert ("functions" in loot) == (version != "26.3")
+        assert ("modifier" in loot) == (version in {"26.3", "26.4"})
+        assert ("functions" in loot) == (version not in {"26.3", "26.4"})
         assert ("AvatarRendererMixin" in mixins["client"]) == (version != "1.21.1")
     print(f"OK {version:6} {loader:8} {len(own_classes)} classes, {len(resources)} JSON resources")
 
 
 if __name__ == "__main__":
-    for mc in ["1.21.1", "26.1", "26.2", "26.3"]:
+    for mc in ["1.21.1", "26.1", "26.2", "26.3", "26.4"]:
         for mod_loader in ["fabric", "neoforge"]:
             verify(mc, mod_loader)

@@ -53,6 +53,7 @@ public class ConfigManager {
 
     public static void commonConfigUpdate(CommonConfig a) {
         common().softHook = a.softHook;
+        common().keepHookOnHotbar = a.keepHookOnHotbar;
         common().stiffness = a.stiffness;
         common().climbSpeed = a.climbSpeed;
         common().funnyMode = a.funnyMode;

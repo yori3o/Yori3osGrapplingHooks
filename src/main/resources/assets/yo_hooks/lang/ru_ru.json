@@ -49,6 +49,8 @@
 
   "yacl3.config.yo_hooks:common_config.funnyMode": "Весёлый режим",
   "yacl3.config.yo_hooks:common_config.funnyMode.desc": "Отключает урон от падения, дает большую дальность и прочность, возможность прыгать, даже когда крюк снизу — одним словом, всё для веселья.",
+  "yacl3.config.yo_hooks:common_config.keepHookOnHotbar": "Удерживать крюк на панели быстрого доступа",
+  "yacl3.config.yo_hooks:common_config.keepHookOnHotbar.desc": "После зацепа за блок можно переключаться на другие предметы. Чтобы отцепиться, снова используйте крюк или оттолкнитесь.",
   "yacl3.config.yo_hooks:common_config.softHook": "Мягкая верёвка",
   "yacl3.config.yo_hooks:common_config.softHook.desc": "Крюк становится более упругим, как пружина.",
   "yacl3.config.yo_hooks:common_config.stiffness": "Жёсткость",

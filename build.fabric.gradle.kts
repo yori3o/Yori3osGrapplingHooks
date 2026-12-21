@@ -106,7 +106,6 @@ java {
     sourceCompatibility = requiredJava
 
     toolchain {
-        vendor = JvmVendorSpec.ADOPTIUM
         languageVersion = JavaLanguageVersion.of(requiredJava.majorVersion)
     }
 }
@@ -130,7 +129,7 @@ tasks {
         filesMatching("fabric.mod.json") { expand(props) }
 
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
-        val clientMixins = mutableListOf("MultiPlayerGameModeMixin", "MouseMixin", "HeldItemMixin")
+        val clientMixins = mutableListOf("MultiPlayerGameModeMixin", "MouseMixin", "HeldItemMixin", "SquakeMovementMixin")
         if (sc.current.parsed < "26.1") clientMixins.add("KeyMappingMixin")
         if (sc.current.parsed >= "26.1") clientMixins.addAll(listOf("HookActivePropertyMixin", "AvatarRendererMixin"))
         val refmap = if (sc.current.parsed < "26.1") "\"refmap\": \"yo_hooks.refmap.json\",\n" else ""

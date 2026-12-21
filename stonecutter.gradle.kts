@@ -23,6 +23,10 @@ stonecutter parameters {
     dependencies["fapi"] = properties.getOrNull<String>("deps.fabric_api") ?: "0"
 
     replacements {
+        string(current.parsed >= "26.4") {
+            replace("EntityRenderersEvent.RegisterRenderers event", "net.neoforged.neoforge.registries.RegisterEvent event")
+            replace("event.registerEntityRenderer(EntityRegistry.HOOK_ENTITY.get(), HookRenderer::new);", "event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EntityRegistry.HOOK_ENTITY.get()), () -> (net.minecraft.client.renderer.entity.EntityRendererProvider<com.yori3o.yo_hooks.common.entity.HookEntity>) HookRenderer::new);")
+        }
         string(current.parsed >= "26.1") {
             replace("FMLLoader.getDist()", "FMLLoader.getCurrent().getDist()")
             replace("PacketDistributor.sendToServer(payload)", "net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(payload)")
@@ -60,10 +64,10 @@ stonecutter parameters {
 }
 
 // Compile, package and collect every supported loader/version combination.
-val supportedTargets = listOf("1.21.1", "26.1", "26.2", "26.3")
+val supportedTargets = listOf("1.21.1", "26.1", "26.2", "26.3", "26.4")
     .flatMap { version -> listOf("fabric", "neoforge").map { loader -> "$version-$loader" } }
 tasks.register("buildAll") {
     group = "build"
-    description = "Builds and collects all eight Minecraft/loader variants"
+    description = "Builds and collects all ten Minecraft/loader variants"
     dependsOn(supportedTargets.map { ":$it:buildAndCollect" })
 }

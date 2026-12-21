@@ -37,6 +37,11 @@ public class CommonConfig {
     public boolean softHook = false;
 
     @AutoGen(group = TYPE, category = TYPE)
+    @Boolean
+    @SerialEntry
+    public boolean keepHookOnHotbar = false;
+
+    @AutoGen(group = TYPE, category = TYPE)
     @FloatSlider(min = 0.1f, max = 1, step = 0.01f)
     @SerialEntry
     public float stiffness = 0.10f;

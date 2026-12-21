@@ -176,7 +176,10 @@ public class HookRenderer extends EntityRenderer<HookEntity, HookRendererState> 
     public static final Vec3 getHandPosition(HookEntity hookEntity, Player player, float partialTicks, EntityRenderDispatcher dispatcher, boolean isVR) {
         // Match this projectile's cast UUID, even when both hands hold identical hooks.
         InteractionHand hand = hookEntity.getHoldingHand(player);
-        if (hand == null) return null;
+        if (hand == null) {
+            // Other clients cannot see the owner's hotbar. Anchor the rope at the waist.
+            return hookEntity.isInBlock() ? player.getPosition(partialTicks).add(0, player.getBbHeight() * 0.5, 0) : null;
+        }
         boolean mainHandHoldsHook = hand == InteractionHand.MAIN_HAND;
         int armSign = player.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
         if (!mainHandHoldsHook) armSign = -armSign;
