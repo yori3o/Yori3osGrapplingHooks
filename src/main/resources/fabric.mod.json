@@ -30,7 +30,7 @@
     "yo_hooks-common.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader}",
+    "fabricloader": "*",
     "minecraft": "${minecraft}",
     "fabric-api": "*",
     "yet_another_config_lib_v3": "*",
