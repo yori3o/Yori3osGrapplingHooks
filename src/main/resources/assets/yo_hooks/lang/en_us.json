@@ -90,5 +90,19 @@
   "yacl3.config.yo_hooks:vr_config.moveAlongChain.desc": "On: Grabbing the chain and moving the hand along the chain.\nOff: Grabbing the chain and moving the hand strictly vertically.",
 
   "modmenu.descriptionTranslation.yo_hooks": "Adds vanilla-like and physically realistic grappling hooks.",
-  "fml.menu.mods.info.description.yo_hooks": "Adds vanilla-like and physically realistic grappling hooks."
+  "fml.menu.mods.info.description.yo_hooks": "Adds vanilla-like and physically realistic grappling hooks.",
+  "yo_hooks.telemetry.title": "Yori3o • Optional analytics",
+  "yo_hooks.telemetry.info": "Help yori3o understand how the mods are used. This profile can send yori3o.com a random installation ID, session ID, start time, Minecraft and loader versions, yori3o mods and versions, game language, session length and time in worlds. No player names or server addresses. Session details expire after 30 days, activity days after 61. Totals are retained. You can turn this off here.",
+  "yo_hooks.telemetry.confirm_info": "Stop analytics and delete session data and activity for this installation from yori3o.com? Overall anonymous totals stay. A temporary ID hash blocks delayed requests for 8 days. If offline, deletion will retry on the next launch.",
+  "yo_hooks.telemetry.on": "Analytics on",
+  "yo_hooks.telemetry.off": "Analytics off",
+  "yo_hooks.telemetry.enable": "Enable analytics",
+  "yo_hooks.telemetry.disable": "Turn off analytics",
+  "yo_hooks.telemetry.delete": "Delete my data…",
+  "yo_hooks.telemetry.confirm": "Turn off and delete",
+  "yo_hooks.telemetry.cancel": "Cancel",
+  "yo_hooks.telemetry.done": "Done",
+  "yo_hooks.telemetry.deleted": "Data deleted • Analytics off",
+  "yo_hooks.telemetry.waiting": "Waiting for deletion • Analytics off",
+  "yo_hooks.telemetry.error": "Check permissions for the config folder"
 }

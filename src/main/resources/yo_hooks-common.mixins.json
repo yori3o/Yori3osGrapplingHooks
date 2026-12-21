@@ -3,7 +3,10 @@
   "package": "com.yori3o.yo_hooks.common.mixin",
   "compatibilityLevel": "${java}",
   "minVersion": "0.8",
-  "client": [${client_mixins}],
+  "client": [
+    "TelemetryLifecycleMixin",
+    "TelemetryOptionsMixin",
+    ${client_mixins}],
 ${refmap}  "mixins": [
     "PlayerMixin",
     "ServerGamePacketListenerImplMixin",
