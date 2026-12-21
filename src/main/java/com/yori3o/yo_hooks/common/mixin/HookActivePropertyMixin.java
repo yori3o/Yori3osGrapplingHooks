@@ -22,15 +22,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class HookActivePropertyMixin {
 
 
+    private static final Identifier HOOK_ACTIVE_ID = Identifier.fromNamespaceAndPath("yo_hooks", "hook_active");
+
+    //? if >=26.4 {
+    /*@Inject(method = "bootstrap", at = @At("TAIL"))
+    private static void yo_hooks$registerHookProperty(
+            net.minecraft.core.WritableRegistry<MapCodec<? extends ConditionalItemModelProperty>> registry,
+            CallbackInfo ci) {
+        net.minecraft.core.Registry.register(registry, HOOK_ACTIVE_ID, HookActiveProperty.MAP_CODEC);
+    }
+    *///? } else {
     @Shadow
     private static ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends ConditionalItemModelProperty>> ID_MAPPER;
 
-    private static final Identifier HOOK_ACTIVE_ID = Identifier.fromNamespaceAndPath("yo_hooks", "hook_active");
-
-    
     @Inject(method = "bootstrap", at = @At("TAIL"))
     private static void yo_hooks$registerHookProperty(CallbackInfo ci) {
         ID_MAPPER.put(HOOK_ACTIVE_ID, HookActiveProperty.MAP_CODEC);
     }
+    //? }
+
 }
 //? }

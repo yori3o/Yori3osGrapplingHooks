@@ -24,7 +24,9 @@ stonecutter parameters {
 
     replacements {
         string(current.parsed >= "26.4") {
-            replace("EntityRenderersEvent.RegisterRenderers event", "net.neoforged.neoforge.registries.RegisterEvent event")
+            replace("EntityRenderersEvent.RegisterRenderers event) {",
+                "net.neoforged.neoforge.registries.RegisterEvent event) {\n" +
+                    "        if (!event.getRegistryKey().equals(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER)) return;")
             replace("event.registerEntityRenderer(EntityRegistry.HOOK_ENTITY.get(), HookRenderer::new);", "event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EntityRegistry.HOOK_ENTITY.get()), () -> (net.minecraft.client.renderer.entity.EntityRendererProvider<com.yori3o.yo_hooks.common.entity.HookEntity>) HookRenderer::new);")
         }
         string(current.parsed >= "26.1") {
