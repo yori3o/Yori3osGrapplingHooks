@@ -34,10 +34,33 @@ public final class TelemetryClient {
 
     private TelemetryClient() {}
 
-    public static boolean owner() { return OWNER; }
-    static boolean active() { return session != null; }
-    static boolean pending() { return config != null && ModTelemetry.deletionPending(config); }
-    static boolean hasIdentity() {
+    // Each jar has its own Java package. Delegate changes to the one sender
+    // elected on the first tick, even when a different mod's settings are open.
+    public static boolean control(String command) {
+        if (!OWNER) {
+            String id = System.getProperty("com.yori3o.telemetry.client.v1");
+            if (!PROJECTS.containsKey(id)) return false;
+            try {
+                Class<?> owner = Class.forName("com.yori3o." + id + ".telemetry.TelemetryClient");
+                return Boolean.TRUE.equals(owner.getMethod("control", String.class).invoke(null, command));
+            } catch (ReflectiveOperationException | LinkageError ignored) {
+                return false;
+            }
+        }
+        return switch (command) {
+            case "active" -> session != null;
+            case "identity" -> hasIdentity();
+            case "pending" -> pending();
+            case "enable" -> setEnabled(true);
+            case "disable" -> setEnabled(false);
+            case "delete" -> deleteData();
+            default -> false;
+        };
+    }
+
+    private static boolean active() { return session != null; }
+    private static boolean pending() { return config != null && ModTelemetry.deletionPending(config); }
+    private static boolean hasIdentity() {
         return config != null && Files.isRegularFile(config.resolve("yori3o-telemetry/identity.json"));
     }
 
@@ -50,16 +73,23 @@ public final class TelemetryClient {
             settings = config.resolve("yori3o-telemetry/enabled.txt");
             boolean enabled = false;
             try {
-                enabled = Files.isRegularFile(settings) && Files.readString(settings).trim().equals("true");
+                if (Files.notExists(settings)) {
+                    Files.createDirectories(settings.getParent());
+                    // Never automatically re-enable an installation awaiting removal.
+                    Files.writeString(settings, Boolean.toString(!pending()),
+                        java.nio.file.StandardOpenOption.CREATE_NEW);
+                }
+                enabled = Files.readString(settings).trim().equalsIgnoreCase("true") && !pending();
             } catch (IOException ignored) {
-                // Missing or unreadable preferences never imply consent.
+                // An unreadable preference or a concurrent writer must not enable collection.
             }
-            if (pending()) enabled = false;
             if (enabled) begin(client);
             else ModTelemetry.open(false, config, "", "", "", Map.of(), "");
         }
         if (session != null) session.world(client.level != null);
     }
+
+
 
     private static void begin(Minecraft client) {
         try {

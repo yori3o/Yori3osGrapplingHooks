@@ -42,12 +42,12 @@ Want to add some variety to your parkour or how you move around the world? This 
 
 Found a bug or have an idea? [Open an issue](https://github.com/yori3o/Yori3osGrapplingHooks/issues).
 
-## Optional analytics
+## Usage analytics
 
-Analytics are **off by default**. Open **Options → Yori3o** in Minecraft to enable or disable them for all participating yori3o mods in this game directory. Only the client sends data, once per session across the installed mods.
+Client analytics are **on by default**. Open the mod's settings in Mod Menu (Fabric) or the Mods list (Forge or NeoForge). In the client options, turn off **Send usage statistics** under **yori3o analytics** and save. This affects all participating yori3o mods in this game directory. You can also set `config/yori3o-telemetry/enabled.txt` to `false` before starting Minecraft.
 
-If enabled, yori3o.com receives random installation and session IDs, the launch time, Minecraft and loader versions, the IDs and versions of supported yori3o mods, game language, session length and time with a world loaded. The report excludes hardware identifiers, account names, server addresses and other mods. Session details expire after 30 days and activity days after 61 days.
+Only yori3o receives reports at yori3o.com. Reports include random installation and session IDs, launch time, Minecraft and loader versions, supported yori3o mods and versions, game language, session length and time in worlds. They exclude hardware identifiers, account names, server addresses and other mods. Session details expire after 30 days and activity days after 61 days.
 
-Turning analytics off clears queued sessions and keeps your local deletion credentials. **Delete my data** also requests removal of your session and activity records. The request retries after reconnecting or restarting the game. A hash of the old installation ID blocks late requests for eight days. Totals without installation IDs remain.
+Turning off analytics clears queued sessions and keeps your local deletion credentials. **Delete my data** disables analytics and requests removal of your sessions and activity days. If offline, the request retries even after restarting. A hash of the old installation ID blocks late requests for eight days. Totals without installation IDs remain. Reopen the settings after deletion to enable analytics with a new ID.
 
-Do not share or distribute the `config/yori3o-telemetry` directory. It contains private deletion credentials, queued events and your consent setting.
+Do not share or distribute the `config/yori3o-telemetry` directory. It contains private deletion credentials, queued events and your preference.

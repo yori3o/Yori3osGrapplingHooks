@@ -1,6 +1,7 @@
 package com.yori3o.yo_hooks.common.config.client;
 
 
+import com.yori3o.yo_hooks.telemetry.TelemetryOptions;
 import com.yori3o.yo_hooks.common.config.categories.*;
 import com.yori3o.yo_hooks.common.hookregistry.HookDefinition;
 import com.yori3o.yo_hooks.common.hookregistry.HookRegistry;
@@ -83,6 +84,7 @@ public final class ConfigScreenFactory {
                         .name(Component.literal("Client"))
 
                         .group(clientGroup)
+                        .group(TelemetryOptions.group())
 
                         .groupIf(PlatformUtil.isModLoaded("vivecraft"), VrConfig.HANDLER.generateGui().categories().getFirst().groups().getLast())
                         // НЕ трогать эту хуйню, .getFirst() для категории и .getLast() для группы
