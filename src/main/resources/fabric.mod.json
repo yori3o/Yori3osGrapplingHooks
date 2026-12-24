@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "jars": [{"file": "META-INF/jars/yo_telemetry-1.0.0.jar"}],
   "id": "yo_hooks",
   "version": "${version}",
   "name": "Yori3o's Grappling Hooks",

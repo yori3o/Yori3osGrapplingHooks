@@ -4,7 +4,6 @@
   "compatibilityLevel": "${java}",
   "minVersion": "0.8",
   "client": [
-    "TelemetryLifecycleMixin",
     ${client_mixins}],
 ${refmap}  "mixins": [
     "PlayerMixin",

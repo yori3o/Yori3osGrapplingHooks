@@ -160,3 +160,8 @@ tasks {
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
     }
 }
+
+// Bundle the matching release without putting client classes on the server classpath.
+tasks.processResources {
+    from(rootProject.file("libs/yo_telemetry/${project.name}"))
+}

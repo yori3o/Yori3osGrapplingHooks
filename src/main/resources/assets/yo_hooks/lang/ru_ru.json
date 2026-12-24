@@ -92,15 +92,7 @@
 
   "modmenu.descriptionTranslation.yo_hooks": "Добавляет похожие на ванилу крюки-кошки с реалистичной физикой.",
   "fml.menu.mods.info.description.yo_hooks": "Добавляет похожие на ванилу крюки-кошки с реалистичной физикой.",
-  "yo_hooks.telemetry.title": "Аналитика yori3o",
-  "yo_hooks.telemetry.client": "Клиент",
-  "yo_hooks.telemetry.toggle": "Отправлять статистику",
-  "yo_hooks.telemetry.delete": "Удалить мои данные",
-  "yo_hooks.telemetry.action": "Удалить…",
-  "yo_hooks.telemetry.waiting": "Ожидает удаления",
-  "yo_hooks.telemetry.info": "Включено по умолчанию для всех модов yori3o в этом профиле. На yori3o.com отправляются случайные ID установки и сессии, время запуска, версии игры, загрузчика и модов yori3o, язык игры, длительность сессии и время в мире. Сессии хранятся 30 дней, дни активности — 61 день. Отключение очищает очередь после сохранения.",
-  "yo_hooks.telemetry.confirm_info": "Отключить аналитику и удалить с yori3o.com сессии и дни активности этой установки? Общие итоги сохранятся. Хеш ID останется на 8 дней для блокировки запоздавших запросов. Без сети удаление повторится при следующем запуске.",
-  "yo_hooks.telemetry.confirm": "Отключить и удалить",
-  "yo_hooks.telemetry.cancel": "Отмена",
-  "yo_hooks.telemetry.error": "Проверь доступ к папке config"
+  "yo_hooks.telemetry.title": "Аналитика",
+  "yo_hooks.telemetry.open": "Открыть…",
+  "yo_hooks.telemetry.info": "Общие настройки Yo Telemetry для модов Yori3o. Базовая аналитика включена по умолчанию."
 }

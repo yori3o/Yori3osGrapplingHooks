@@ -1,0 +1,16 @@
+{
+  "jars": [
+    {
+      "identifier": {
+        "group": "com.yori3o",
+        "artifact": "yo_telemetry"
+      },
+      "version": {
+        "range": "[1.0.0,2.0.0)",
+        "artifactVersion": "1.0.0"
+      },
+      "path": "META-INF/jarjar/yo_telemetry-1.0.0.jar",
+      "isObfuscated": false
+    }
+  ]
+}

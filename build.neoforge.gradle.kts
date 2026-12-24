@@ -132,3 +132,9 @@ tasks {
     }
 }
 
+
+// Bundle the matching release without putting client classes on the server classpath.
+tasks.processResources {
+    from(rootProject.file("libs/yo_telemetry/${project.name}"))
+    from(rootProject.file("libs/yo_telemetry/metadata"))
+}
