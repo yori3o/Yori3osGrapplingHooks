@@ -44,7 +44,7 @@ Found a bug or have an idea? [Open an issue](https://github.com/yori3o/Yori3osGr
 
 ## Usage analytics
 
-This mod bundles Yo Telemetry. Basic analytics are **on by default** for new profiles. Open the mod's settings in Mod Menu (Fabric) or Mods (Forge or NeoForge) and choose Off to opt out. The same setting applies to all participating Yori3o mods in this profile. No separate library download is required.
+This mod bundles Yori3o's Telemetry. Basic analytics are **on by default** for new profiles. Open the mod's settings in Mod Menu (Fabric) or Mods (Forge or NeoForge) and choose Off to opt out. The same setting applies to all participating Yori3o mods in this profile. No separate library download is required.
 
 When enabled, the client sends one session to yori3o.com per launch, shared across supported mods in the same game directory. The report includes random installation and session IDs, launch time, Minecraft and loader versions, game language, supported yori3o projects and versions, total session length and time in worlds. No hardware ID, account name, other mods, world name or server address is included. When no supported mods are installed, the report lists only yo_telemetry. The server requires at least one project ID.
 

@@ -94,5 +94,5 @@
   "fml.menu.mods.info.description.yo_hooks": "Добавляет похожие на ванилу крюки-кошки с реалистичной физикой.",
   "yo_hooks.telemetry.title": "Аналитика",
   "yo_hooks.telemetry.open": "Открыть…",
-  "yo_hooks.telemetry.info": "Общие настройки Yo Telemetry для модов Yori3o. Базовая аналитика включена по умолчанию."
+  "yo_hooks.telemetry.info": "Общие настройки Yori3o's Telemetry для модов Yori3o. Базовая аналитика включена по умолчанию."
 }

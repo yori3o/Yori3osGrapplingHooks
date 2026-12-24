@@ -93,5 +93,5 @@
   "fml.menu.mods.info.description.yo_hooks": "Adds vanilla-like and physically realistic grappling hooks.",
   "yo_hooks.telemetry.title": "Analytics",
   "yo_hooks.telemetry.open": "Open…",
-  "yo_hooks.telemetry.info": "Shared Yo Telemetry settings for Yori3o mods. Basic analytics is on by default."
+  "yo_hooks.telemetry.info": "Shared Yori3o's Telemetry settings for Yori3o mods. Basic analytics is on by default."
 }
